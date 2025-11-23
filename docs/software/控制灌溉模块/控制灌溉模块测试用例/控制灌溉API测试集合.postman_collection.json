@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "控制灌溉模块 API 测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a5f0c9e2-6b55-4e77-9c3a-cb32b2c7c9f0"
+  },
+  "item": [
+    {
+      "name": "创建手动灌溉命令",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/manual", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","manual"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceUid\": \"{{deviceUid}}\",\n  \"commandType\": \"MANUAL_IRRIGATION\",\n  \"payload\": {\n    \"duration\": 120,\n    \"intensity\": 0.6,\n    \"reason\": \"测试手动灌溉\"\n  },\n  \"userId\": {{userId}}\n}"
+        }
+      }
+    },
+    {
+      "name": "创建 AI 灌溉命令",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/ai", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","ai"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceUid\": \"{{deviceUid}}\",\n  \"aiDecisionType\": \"EDGE_AI\",\n  \"userId\": {{userId}},\n  \"sensorData\": {\n    \"soilMoisture\": 21.5,\n    \"temperature\": 33.2,\n    \"humidity\": 45.0,\n    \"lightIntensity\": 40000\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "创建紧急停止命令",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/emergency-stop", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","emergency-stop"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceUid\": \"{{deviceUid}}\",\n  \"reason\": \"测试紧急停止\",\n  \"userId\": {{userId}}\n}"
+        }
+      }
+    },
+    {
+      "name": "更新命令状态",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/{{commandId}}/status", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","{{commandId}}","status"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ACKNOWLEDGED\",\n  \"resultMessage\": \"设备已确认\"\n}"
+        }
+      }
+    },
+    {
+      "name": "取消命令",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/{{commandId}}/cancel", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","{{commandId}}","cancel"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"测试取消\"\n}"
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }]
+      }
+    },
+    {
+      "name": "重试命令",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{baseUrl}}/api/irrigation/commands/{{commandId}}/retry", "host": ["{{baseUrl}}"], "path": ["api","irrigation","commands","{{commandId}}","retry"] }
+      }
+    },
+    {
+      "name": "查询设备命令历史",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/irrigation/devices/{{deviceUid}}/commands?limit=50", "host": ["{{baseUrl}}"], "path": ["api","irrigation","devices","{{deviceUid}}","commands"], "query": [{"key":"limit","value":"50"}] }
+      }
+    },
+    {
+      "name": "查询设备命令统计",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/irrigation/devices/{{deviceUid}}/statistics", "host": ["{{baseUrl}}"], "path": ["api","irrigation","devices","{{deviceUid}}","statistics"] }
+      }
+    },
+    {
+      "name": "获取 AI 灌溉建议",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/ai/recommendation", "host": ["{{baseUrl}}"], "path": ["api","irrigation","ai","recommendation"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceUid\": \"{{deviceUid}}\",\n  \"strategy\": \"RULE_BASED\",\n  \"sensorData\": {\n    \"soilMoisture\": 26.0,\n    \"temperature\": 30.0\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "更新 AI 决策反馈",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/irrigation/ai/decisions/{{logId}}/feedback", "host": ["{{baseUrl}}"], "path": ["api","irrigation","ai","decisions","{{logId}}","feedback"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feedback\": \"用户认为建议合理\",\n  \"executionResult\": \"COMPLETED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "查询 AI 模型性能",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/irrigation/ai/models/v1/performance?startTime=2024-10-01T00:00:00Z&endTime=2024-10-31T23:59:59Z", "host": ["{{baseUrl}}"], "path": ["api","irrigation","ai","models","v1","performance"], "query": [
+          {"key": "startTime", "value": "2024-10-01T00:00:00Z"},
+          {"key": "endTime", "value": "2024-10-31T23:59:59Z"}
+        ] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "deviceUid", "value": "VALVE_001" },
+    { "key": "userId", "value": "1" },
+    { "key": "commandId", "value": "1" },
+    { "key": "logId", "value": "1" }
+  ]
+}

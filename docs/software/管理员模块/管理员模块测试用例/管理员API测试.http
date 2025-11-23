@@ -1,0 +1,31 @@
+### 获取统计总览
+GET {{baseUrl}}/api/admin/stats
+Authorization: Bearer {{accessToken}}
+
+### 更新用户状态为 ACTIVE
+PUT {{baseUrl}}/api/admin/users/{{userId}}/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "status": "ACTIVE",
+  "remark": "恢复启用"
+}
+
+### 更新用户状态为 BANNED（将自动撤销用户令牌）
+PUT {{baseUrl}}/api/admin/users/{{userId}}/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "status": "BANNED",
+  "remark": "违规禁用"
+}
+
+### 撤销指定用户所有刷新令牌
+POST {{baseUrl}}/api/admin/tokens/revoke/{{userId}}
+Authorization: Bearer {{accessToken}}
+
+### 查询在线设备（默认分页）
+GET {{baseUrl}}/api/admin/devices/online?page=1&size=20
+Authorization: Bearer {{accessToken}}

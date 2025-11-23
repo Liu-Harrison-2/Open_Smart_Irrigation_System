@@ -1,0 +1,83 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-irrigation-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smart_irrigation_db}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 20000
+      minimum-idle: 5
+      maximum-pool-size: 20
+  # PostgreSQL特定配置
+  postgresql:
+    jdbc:
+      time-zone: UTC
+  # 暂时禁用Redis自动配置，避免启动报错
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+  sql:
+    init:
+      mode: never # 禁用数据库初始化，因为表已存在
+
+# MyBatis-Plus配置
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 打印SQL日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 配置JDBC类型处理
+    jdbc-type-for-null: NULL
+    # PostgreSQL时间类型处理
+    default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+  global-config:
+    db-config:
+      # 主键生成策略：自增
+      id-type: auto
+    # 关闭MyBatis-Plus的Banner
+    banner: false
+  # Mapper XML文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.strawberry.irrigation.**.entity
+
+logging:
+  level:
+    com.strawberry.irrigation: DEBUG
+    com.baomidou.mybatisplus: DEBUG
+
+# 认证与令牌配置（请在本地开发环境中设置更安全的值，生产环境从环境变量注入）
+jwt:
+  issuer: smart-irrigation-backend
+  # 生产环境务必通过环境变量提供密钥；开发环境请在本机设置 JWT_SECRET
+  # 示例（PowerShell）：$env:JWT_SECRET = "your-dev-secret"; mvn spring-boot:run
+  # 示例（Linux/macOS）：export JWT_SECRET="your-dev-secret"; mvn spring-boot:run
+  secret: ${JWT_SECRET:dev-secret-change-me}
+  access-token:
+    expires-in-minutes: 60   # 访问令牌有效期
+  refresh-token:
+    expires-in-days: 7       # 刷新令牌有效期
+
+# 网关与外部服务配置（通过环境变量注入，避免泄露）
+gateway:
+  esp32:
+    url: ${ESP32_GATEWAY_URL:http://localhost:8080}
+    auth:
+      type: ${ESP32_AUTH_TYPE:none}      # 支持 none|basic|bearer
+      token: ${ESP32_AUTH_TOKEN:}
+      username: ${ESP32_AUTH_USERNAME:}
+      password: ${ESP32_AUTH_PASSWORD:}
+    simulate:
+      enabled: ${ESP32_SIMULATE:false}
+
+weather:
+  api:
+    url: ${WEATHER_API_URL:https://api.openweathermap.org/data/2.5/weather}
+    key: ${WEATHER_API_KEY:}

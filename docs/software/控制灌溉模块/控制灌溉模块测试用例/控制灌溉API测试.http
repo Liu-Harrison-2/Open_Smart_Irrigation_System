@@ -1,0 +1,91 @@
+### 创建手动灌溉命令
+POST {{baseUrl}}/api/irrigation/commands/manual
+Content-Type: application/json
+
+{
+  "deviceUid": "{{deviceUid}}",
+  "commandType": "MANUAL_IRRIGATION",
+  "payload": {
+    "duration": 120,
+    "intensity": 0.6,
+    "reason": "测试手动灌溉"
+  },
+  "userId": {{userId}}
+}
+
+### 创建 AI 灌溉命令（含传感器数据）
+POST {{baseUrl}}/api/irrigation/commands/ai
+Content-Type: application/json
+
+{
+  "deviceUid": "{{deviceUid}}",
+  "aiDecisionType": "EDGE_AI",
+  "userId": {{userId}},
+  "sensorData": {
+    "soilMoisture": 21.5,
+    "temperature": 33.2,
+    "humidity": 45.0,
+    "lightIntensity": 40000
+  }
+}
+
+### 创建紧急停止命令
+POST {{baseUrl}}/api/irrigation/commands/emergency-stop
+Content-Type: application/json
+
+{
+  "deviceUid": "{{deviceUid}}",
+  "reason": "测试紧急停止",
+  "userId": {{userId}}
+}
+
+### 更新命令状态
+PUT {{baseUrl}}/api/irrigation/commands/{{commandId}}/status
+Content-Type: application/json
+
+{
+  "status": "ACKNOWLEDGED",
+  "resultMessage": "设备已确认"
+}
+
+### 取消命令
+POST {{baseUrl}}/api/irrigation/commands/{{commandId}}/cancel
+Content-Type: application/json
+
+{
+  "reason": "测试取消"
+}
+
+### 重试命令
+POST {{baseUrl}}/api/irrigation/commands/{{commandId}}/retry
+
+### 获取设备命令历史
+GET {{baseUrl}}/api/irrigation/devices/{{deviceUid}}/commands?limit=50
+
+### 获取设备命令统计（近7天）
+GET {{baseUrl}}/api/irrigation/devices/{{deviceUid}}/statistics
+
+### 获取 AI 灌溉建议
+POST {{baseUrl}}/api/irrigation/ai/recommendation
+Content-Type: application/json
+
+{
+  "deviceUid": "{{deviceUid}}",
+  "strategy": "RULE_BASED",
+  "sensorData": {
+    "soilMoisture": 26.0,
+    "temperature": 30.0
+  }
+}
+
+### 更新 AI 决策反馈
+PUT {{baseUrl}}/api/irrigation/ai/decisions/{{logId}}/feedback
+Content-Type: application/json
+
+{
+  "feedback": "用户认为建议合理",
+  "executionResult": "COMPLETED"
+}
+
+### 查询 AI 模型性能
+GET {{baseUrl}}/api/irrigation/ai/models/v1/performance?startTime=2024-10-01T00:00:00Z&endTime=2024-10-31T23:59:59Z

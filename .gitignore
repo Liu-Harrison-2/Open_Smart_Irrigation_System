@@ -1,0 +1,40 @@
+# IDE配置文件
+.idea/
+*.iml
+.vscode/
+
+# Office文件
+~$*
+*.tmp
+*.docx
+*.doc
+*.pptx
+*.xlsx
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+
+# 依赖目录
+node_modules/
+
+# 构建输出
+target/
+build/
+dist/
+
+# 环境配置文件
+.env
+.env.local
+.env.production
+
+# 数据库文件
+*.db
+*.sqlite
+
+# 备份文件
+*.bak
+*.backup

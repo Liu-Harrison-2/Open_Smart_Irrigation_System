@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "设备管理API测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "device-mgmt-tests-collection"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "1. 创建设备 - 正常",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{baseUrl}}/api/devices", "host": ["{{baseUrl}}"], "path": ["api","devices"]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceUid\": \"VALVE_001\",\n  \"name\": \"1号阀门\",\n  \"type\": \"VALVE\",\n  \"zoneName\": \"A区\",\n  \"location\": \"温室A-1\",\n  \"installPoint\": \"主管道\",\n  \"networkType\": \"WIFI\",\n  \"powerType\": \"AC\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. 创建设备 - 类型非法",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{baseUrl}}/api/devices", "host": ["{{baseUrl}}"], "path": ["api","devices"]},
+        "body": {"mode": "raw", "raw": "{\n  \"deviceUid\": \"VALVE_003\",\n  \"name\": \"非法类型设备\",\n  \"type\": \"INVALID_TYPE\"\n}"}
+      }
+    },
+    {
+      "name": "3. 根据ID查询设备",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices/1", "host": ["{{baseUrl}}"], "path": ["api","devices","1"]}}
+    },
+    {
+      "name": "4. 根据UID查询设备",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices/uid/VALVE_001", "host": ["{{baseUrl}}"], "path": ["api","devices","uid","VALVE_001"]}}
+    },
+    {
+      "name": "5. 查询所有设备",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices", "host": ["{{baseUrl}}"], "path": ["api","devices"]}}
+    },
+    {
+      "name": "6. 分页查询设备（正常）",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices/page?page=1&size=10", "host": ["{{baseUrl}}"], "path": ["api","devices","page"], "query": [{"key":"page","value":"1"},{"key":"size","value":"10"}]}}
+    },
+    {
+      "name": "7. 分页查询设备（size>100）",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices/page?page=1&size=101", "host": ["{{baseUrl}}"], "path": ["api","devices","page"], "query": [{"key":"page","value":"1"},{"key":"size","value":"101"}]}}
+    },
+    {
+      "name": "8. 更新设备（正常）",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{baseUrl}}/api/devices/1", "host": ["{{baseUrl}}"], "path": ["api","devices","1"]},
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"更新后的设备名称\",\n  \"status\": \"ONLINE\",\n  \"zoneName\": \"B区\"\n}"}
+      }
+    },
+    {
+      "name": "9. 更新设备（状态非法）",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{baseUrl}}/api/devices/1", "host": ["{{baseUrl}}"], "path": ["api","devices","1"]},
+        "body": {"mode": "raw", "raw": "{\n  \"status\": \"INVALID_STATUS\"\n}"}
+      }
+    },
+    {
+      "name": "10. 删除设备",
+      "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/api/devices/1", "host": ["{{baseUrl}}"], "path": ["api","devices","1"]}}
+    },
+    {
+      "name": "11. 记录心跳（正常）",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{baseUrl}}/api/devices/heartbeats", "host": ["{{baseUrl}}"], "path": ["api","devices","heartbeats"]},
+        "body": {"mode": "raw", "raw": "{\n  \"deviceUid\": \"VALVE_001\",\n  \"status\": \"ONLINE\",\n  \"rssi\": -45,\n  \"voltage\": 12.5\n}"}
+      }
+    },
+    {
+      "name": "12. 查询设备命令（只读）",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/devices/VALVE_001/commands", "host": ["{{baseUrl}}"], "path": ["api","devices","VALVE_001","commands"]}}
+    }
+  ]
+}

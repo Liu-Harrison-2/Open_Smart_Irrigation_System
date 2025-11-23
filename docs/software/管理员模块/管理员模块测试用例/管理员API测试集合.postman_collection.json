@@ -1,0 +1,80 @@
+{
+  "info": {
+    "_postman_id": "admin-module-api-test",
+    "name": "智能灌溉系统 - 管理员模块API测试集合",
+    "description": "管理员模块API测试集合，覆盖统计总览、用户状态更新、令牌撤销、在线设备查询等场景。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 系统统计总览",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/admin/stats", "host": ["{{baseUrl}}"], "path": ["api","admin","stats"] }
+      },
+      "response": []
+    },
+    {
+      "name": "2.1 更新用户状态为 ACTIVE",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACTIVE\",\n  \"remark\": \"恢复启用\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/admin/users/{{userId}}/status", "host": ["{{baseUrl}}"], "path": ["api","admin","users","{{userId}}","status"] }
+      },
+      "response": []
+    },
+    {
+      "name": "2.2 更新用户状态为 BANNED（自动撤销令牌）",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"BANNED\",\n  \"remark\": \"违规禁用\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/admin/users/{{userId}}/status", "host": ["{{baseUrl}}"], "path": ["api","admin","users","{{userId}}","status"] }
+      },
+      "response": []
+    },
+    {
+      "name": "3. 撤销指定用户所有刷新令牌",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{accessToken}}" } ],
+        "url": { "raw": "{{baseUrl}}/api/admin/tokens/revoke/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api","admin","tokens","revoke","{{userId}}"] }
+      },
+      "response": []
+    },
+    {
+      "name": "4. 查询在线设备（分页）",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{accessToken}}" } ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/devices/online?page={{page}}&size={{size}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","admin","devices","online"],
+          "query": [
+            { "key": "page", "value": "{{page}}" },
+            { "key": "size", "value": "{{size}}" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accessToken", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "page", "value": "1" },
+    { "key": "size", "value": "20" }
+  ]
+}
